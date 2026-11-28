@@ -1,0 +1,10 @@
+# Habilita o uso de reescrita de URLs
+Options +FollowSymLinks
+RewriteEngine On
+
+# Se o arquivo ou diretório não existir, redireciona para index.php
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+
+# Tudo vai para index.php (mantendo a query string)
+RewriteRule ^(.*)$ index.php [QSA,L]
